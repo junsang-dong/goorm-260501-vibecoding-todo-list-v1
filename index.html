@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Next ToDo</title>
+    <meta name="description" content="Next ToDo - really simple today task manager" />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="stylesheet" href="./style.css" />
+  </head>
+  <body>
+    <main class="app">
+      <header class="app__header">
+        <p class="app__eyebrow" id="todayLabel">Today</p>
+        <h1 class="app__title" id="appTitle">Next ToDo</h1>
+        <p class="app__subtitle" id="appSubtitle">정말 정말 간단하게 오늘의 할 일 관리</p>
+      </header>
+
+      <section class="toolbar" aria-label="App controls">
+        <div class="toolbar__group">
+          <label class="toolbar__label" for="languageSelect" id="languageLabel">언어</label>
+          <select id="languageSelect" class="toolbar__select">
+            <option value="ko">한국어</option>
+            <option value="en">English</option>
+            <option value="ja">日本語</option>
+          </select>
+        </div>
+
+        <div class="toolbar__group">
+          <label class="toolbar__label" for="themeSelect" id="themeLabel">테마</label>
+          <select id="themeSelect" class="toolbar__select">
+            <option value="light">라이트</option>
+            <option value="dark">다크</option>
+          </select>
+        </div>
+
+        <button type="button" id="downloadMarkdown" class="toolbar__download">
+          Markdown 다운로드
+        </button>
+      </section>
+
+      <form id="taskForm" class="composer" autocomplete="off">
+        <label class="visually-hidden" for="taskInput" id="taskInputLabel">새 할 일</label>
+        <input
+          id="taskInput"
+          class="composer__input"
+          name="task"
+          type="text"
+          placeholder="할 일을 입력하고 Enter"
+          maxlength="200"
+          required
+        />
+        <button id="taskAdd" class="composer__add" type="submit">추가</button>
+      </form>
+
+      <section class="list" aria-labelledby="todayLabel">
+        <ul id="taskList" class="list__items" role="list"></ul>
+        <p id="emptyState" class="list__empty" hidden>
+          오늘 할 일이 없습니다. 위에 입력해서 추가해 보세요.
+        </p>
+      </section>
+
+      <footer class="app__footer">
+        <p id="footerDate">개발 일시: 2026.05.01</p>
+        <p id="footerDeveloper">개발자: Jay</p>
+        <p>
+          <span id="footerWebsiteLabel">개발자 웹사이트:</span>
+          <a href="https://nextplatform.net" target="_blank" rel="noreferrer">nextplatform.net</a>
+        </p>
+        <p>
+          <span id="footerEmailLabel">개발자 이메일:</span>
+          <a href="mailto:naebon@naver.com">naebon@naver.com</a>
+        </p>
+        <p id="footerStack">
+          기술 스택: HTML5, CSS3 (Flexbox), Vanilla JavaScript, LocalStorage, GitHub Pages
+        </p>
+      </footer>
+    </main>
+
+    <template id="taskItemTemplate">
+      <li class="task" role="listitem">
+        <label class="task__check">
+          <input type="checkbox" class="task__checkbox" />
+          <span class="task__check-mark" aria-hidden="true"></span>
+        </label>
+        <span class="task__title" tabindex="0"></span>
+        <button type="button" class="task__delete" aria-label="삭제" title="삭제">×</button>
+      </li>
+    </template>
+
+    <script src="./app.js" defer></script>
+  </body>
+</html>
